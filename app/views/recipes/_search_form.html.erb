@@ -1,0 +1,60 @@
+<%= form_with url: root_path, method: :get, class: "mb-4" do %>
+  <div class="row gy-2 mb-2">
+    <div class="col-12">
+      <%= label_tag :ingredients, "Ingredients", class: "form-label fw-semibold" %>
+      <%= text_field_tag :ingredients,
+                        (@ingredients || []).join(', '),
+                        class: "form-control form-control-lg",
+                        placeholder: "Enter ingredients (comma separated, e.g., flour, sugar, eggs)",
+                        required: true %>
+      <div class="form-text">Separate multiple ingredients with commas</div>
+    </div>
+  </div>
+
+  <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mt-3 mb-4">
+    <%= submit_tag "Search Recipes", class: "btn btn-primary btn-lg px-4 me-sm-2" %>
+    <%= link_to "Clear", root_path, class: "btn btn-outline-secondary btn-lg px-4" %>
+  </div>
+
+  <div class="row g-3 align-items-end justify-content-center">
+    <div class="col-12 col-md-3 col-lg-2">
+      <%= label_tag :cook_time, "Cook Time", class: "form-label fw-semibold" %>
+      <%= select_tag :cook_time,
+                    options_for_select(cook_time_options, params[:cook_time]),
+                    class: "form-select",
+                    onchange: "this.form.requestSubmit()" %>
+    </div>
+
+    <div class="col-12 col-md-3 col-lg-2">
+      <%= label_tag :rating, "Rating", class: "form-label fw-semibold" %>
+      <%= select_tag :rating,
+                    options_for_select(rating_options, params[:rating]),
+                    class: "form-select",
+                    onchange: "this.form.requestSubmit()" %>
+    </div>
+
+    <div class="col-12 col-md-3 col-lg-2">
+      <%= label_tag :sort_by, "Sort By", class: "form-label fw-semibold" %>
+      <%= select_tag :sort_by,
+                    options_for_select(sort_options, params[:sort_by] || 'relevance'),
+                    class: "form-select",
+                    onchange: "this.form.requestSubmit()"  %>
+    </div>
+
+    <div class="col-12 col-md-3 col-lg-2 d-flex align-items-end">
+      <div class="w-100">
+        <%= check_box_tag :must_contain_all,
+                          'true',
+                          params[:must_contain_all] == 'true',
+                          class: "btn-check",
+                          id: "must_contain_all_filter",
+                          autocomplete: "off",
+                          onchange: "this.form.requestSubmit()"  %>
+        <%= label_tag :must_contain_all,
+                      "Use all ingredients",
+                      class: "btn btn-outline-primary w-100",
+                      for: "must_contain_all_filter" %>
+      </div>
+    </div>
+  </div>
+<% end %>

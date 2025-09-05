@@ -1,0 +1,65 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h1 class="text-center mb-4">Recipe Finder</h1>
+      <p class="text-center mb-4">Enter ingredients you have, and we'll find recipes you can make!</p>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <%= render 'search_form' %>
+
+      <% if flash[:alert] %>
+        <div class="alert alert-warning text-center"><%= flash[:alert] %></div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @show_results && @ingredients.any? %>
+    <div class="row mb-4">
+      <div class="col">
+        <% if @search_results[:total_count].to_i > 1 %>
+          <p class="text-muted">You can make <%= @search_results[:total_count] %> recipes!</p>
+        <% end %>
+
+        <div class="mb-3">
+          <% @ingredients.each do |ingredient| %>
+            <span class="badge bg-primary me-1 mb-1 p-2">
+              <%= ingredient %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <% if @search_results[:results].empty? %>
+        <div class="col">
+          <div class="alert alert-info text-center">
+            <h4>No recipes found with these ingredients</h4>
+            <p>Try different ingredients or adjust your search criteria.</p>
+          </div>
+        </div>
+      <% else %>
+        <% @search_results[:results].each do |result| %>
+          <div class="col-md-6 col-lg-4 mb-4">
+            <%= render 'recipe_card', recipe: result, mc: result[:missing_ingredients_count] %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if @search_results[:total_pages] > 1 %>
+      <div class="d-flex justify-content-center">
+        <%= paginate_with_params @search_results[:results],
+              ingredients: @ingredients.join(','),
+              cook_time: params[:cook_time],
+              rating: params[:rating],
+              one_missing: params[:one_missing],
+              must_contain_all: params[:must_contain_all],
+              sort_by: params[:sort_by] %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,32 @@
+<div class="card h-100 recipe-card">
+  <%= image_tag(
+        normalized_image_url(recipe.image_url).presence || asset_path('placeholder.png'),
+        class: "card-img-top h-100 object-fit-cover", alt: recipe.title
+      ) %>
+
+  <div class="card-body">
+    <h5 class="card-title"><%= recipe.title %></h5>
+
+    <small class="text-muted d-block mb-2">
+      <i class="bi bi-clock"></i> Prep: <%= recipe.prep_time_mins %> mins<br>
+      <i class="bi bi-fire"></i> Cook: <%= recipe.cook_time_mins %> mins<br>
+      <i class="bi bi-star"></i> Rating: <%= recipe.rating %>/5
+    </small>
+
+    <span class="badge mb-3 bg-<%= mc.zero? ? 'success' : mc <= 2 ? 'warning' : 'danger' %>">
+      <%= mc.zero? ? 'You have all ingredients!' : "Missing #{mc} ingredient#{'s' if mc > 1}" %>
+    </span>
+
+    <h6 class="text-muted">Ingredients:</h6>
+    <% selected = normalize_ingredients(@ingredients) %>
+    <div style="max-height: 120px; overflow-y: auto;">
+      <% recipe.ingredients.each do |ing| %>
+        <div class="small <%= ingredient_color_class(ing, @ingredients) %>"><%= ing %></div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card-footer bg-transparent">
+    <small class="text-muted">Total ingredients: <%= recipe.ingredients.size %></small>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  cook_time_mins: 1
+  prep_time_mins: 1
+  rating: 1.5
+  ingredients: 
+  image_url: MyString
+
+two:
+  title: MyString
+  cook_time_mins: 1
+  prep_time_mins: 1
+  rating: 1.5
+  ingredients: 
+  image_url: MyString

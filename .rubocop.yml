@@ -1,0 +1,22 @@
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.2
+  Exclude:
+    - 'db/schema.rb'
+    - 'bin/*'
+    - 'node_modules/**/*'
+    - 'vendor/**/*'
+
+# Example of small tweaks you may want
+Layout/LineLength:
+  Max: 120   # Reasonable, not too strict
+
+Style/Documentation:
+  Enabled: false   # Avoids nagging for every class/module
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'  # Don’t warn about long RSpec blocks
